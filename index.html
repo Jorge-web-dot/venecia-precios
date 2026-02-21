@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENECIA - Precios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --black: #0a0a0a; --grey: #161616; }
+        body { background-color: var(--black); color: white; font-family: 'Montserrat', sans-serif; margin: 0; display: flex; flex-direction: column; align-items: center; }
+        header { width: 100%; padding: 40px 20px; text-align: center; border-bottom: 1px solid var(--gold); background: linear-gradient(to bottom, #1a1a1a, #0a0a0a); box-sizing: border-box; }
+        h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 2.2rem; letter-spacing: 5px; margin: 0; }
+        .subtitle { color: var(--gold); font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-top: 5px; font-weight: 300; }
+        .search-container { width: 90%; max-width: 400px; margin: 20px 0; position: sticky; top: 15px; z-index: 100; }
+        #searchInput { width: 100%; padding: 16px; border-radius: 30px; border: 1px solid var(--gold); background: rgba(22,22,22,0.95); color: white; outline: none; box-sizing: border-box; backdrop-filter: blur(10px); }
+        .product-list { width: 92%; max-width: 500px; padding-bottom: 50px; }
+        .product-card { background: var(--grey); margin-bottom: 10px; padding: 18px 22px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #222; }
+        .product-name { text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .product-price { color: var(--gold); font-weight: 600; font-size: 1.15rem; }
+        .product-price::before { content: "S/ "; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>VENECIA</h1>
+        <div class="subtitle">Precios botellas</div>
+    </header>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar botella..." onkeyup="filter()">
+    </div>
+    <div class="product-list" id="list"></div>
+    <script>
+        const prod = [
+            {n: "Jonnie W. et. Negra", p: "950"}, {n: "Jonnie W. et. Dorada", p: "1650"},
+            {n: "Jonnie W. et. Azul", p: "4000"}, {n: "Jonnie W. Swing", p: "1000"},
+            {n: "Buchanan's", p: "1050"}, {n: "Jonnie W. Doble Black", p: "1000"},
+            {n: "Old Parr", p: "950"}, {n: "Jack Daniels", p: "950"},
+            {n: "Chivas", p: "950"}, {n: "Havana 7 Anos", p: "950"},
+            {n: "Havana Especial", p: "850"}, {n: "Flor de Cana", p: "850"},
+            {n: "Kingstone (Appleton)", p: "850"}, {n: "Zacapa 23", p: "1150"},
+            {n: "Absolut", p: "950"}, {n: "Smirnoff", p: "850"},
+            {n: "Stolichnaya", p: "850"}, {n: "Grey Goose", p: "1650"},
+            {n: "Hendrick's", p: "1650"}, {n: "Tanqueray", p: "950"},
+            {n: "Beefeater", p: "850"}, {n: "Ponton", p: "1150"},
+            {n: "Cuatro Gallos", p: "850"}, {n: "Antequeño", p: "850"},
+            {n: "Don Julio", p: "2000"}, {n: "Patron", p: "2000"},
+            {n: "1800 Tequila", p: "1000"}, {n: "Jager Meister", p: "950"},
+            {n: "Baileys", p: "950"}, {n: "Jose Cuervo", p: "850"},
+            {n: "Vino", p: "850"}, {n: "Moet Chandon", p: "2000"},
+            {n: "Ricadona", p: "1000"}, {n: "Chandon Arg.", p: "1000"},
+            {n: "Napoleon", p: "950"}, {n: "Cerveza", p: "40"},
+            {n: "Red Bull", p: "40"}, {n: "Agua", p: "30"},
+            {n: "Gaseosa", p: "30"}, {n: "Cigarros", p: "35"}
+        ];
+        function render(f) {
+            const l = document.getElementById('list'); l.innerHTML = '';
+            f.forEach(i => {
+                l.innerHTML += `<div class="product-card"><span class="product-name">${i.n}</span><span class="product-price">${i.p}</span></div>`;
+            });
+        }
+        function filter() {
+            const t = document.getElementById('searchInput').value.toLowerCase();
+            render(prod.filter(i => i.n.toLowerCase().includes(t)));
+        }
+        render(prod);
+    </script>
+</body>
+</html>
